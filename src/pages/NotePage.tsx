@@ -25,12 +25,15 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
-} from "@/components/ui/item"
+} from "@/components/ui/item";
+import { useNavigate } from "react-router";
 
-export function App() {
+export function NotePage() {
   const inputRef = useRef<HTMLInputElement>(null)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const queryClient = useQueryClient()
+
+  const navigate = useNavigate()
 
   // 1. Список заміток
   const {
@@ -178,7 +181,7 @@ export function App() {
                     type="button"
                     variant="ghost"
                     size="sm"
-                    onClick={() => setSelectedId(note.id)}
+                    onClick={() => navigate(`/notes/${note.id}`)}
                   >
                     Деталі
                   </Button>
@@ -240,4 +243,4 @@ export function App() {
   )
 }
 
-export default App
+
